@@ -1,0 +1,25 @@
+name: Feature Request
+description: Suggest an improvement or new feature for the prototype.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to add or improve?
+      description: Describe the feature or improvement clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: How would this help users?
+      description: Explain who benefits (non-technical users, developers, visitors, accessibility).
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context
+      description: Examples, references, or implementation ideas (optional).
+    validations:
+      required: false

@@ -118,6 +118,14 @@ SQLite Database (`./data/site.db`, WAL mode, bundled via rusqlite)
 
 ### Quick Start (Local Development)
 
+> **Fastest option:** Run the interactive setup script after cloning:
+> ```bash
+> chmod +x setup.sh && ./setup.sh
+> ```
+> It creates `data/site.env` with a fresh random `SESSION_SECRET`, optionally personalizes your name/domain/email in `site.config.ts`, `app.html`, and `db.rs`, and can build the frontend for you.
+
+Or do it step by step:
+
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/your-username/website-prototype.git
@@ -272,7 +280,7 @@ See [`deploy/site.env.example`](deploy/site.env.example) for a ready-to-copy tem
    sudo systemctl enable --now website-prototype.service
    sudo systemctl status website-prototype.service
    ```
-5. Put a reverse proxy in front for automatic HTTPS. Example **Caddyfile**:
+5. Put a reverse proxy in front for automatic HTTPS. Ready-to-copy configs are included in [`deploy/Caddyfile.example`](deploy/Caddyfile.example) and [`deploy/nginx.conf.example`](deploy/nginx.conf.example). Example **Caddyfile**:
    ```caddy
    example.com {
        reverse_proxy 127.0.0.1:8096
@@ -296,9 +304,14 @@ If those secrets are not configured, the workflow still runs the build check cle
 ```text
 website-prototype/
 ├── Cargo.toml                         # Rust dependencies & release profile
+├── CONTRIBUTING.md                    # Contribution guide
 ├── LICENSE                            # MIT License
 ├── README.md                          # This guide
+├── SECURITY.md                        # Security reporting & checklist
+├── setup.sh                           # Interactive local setup helper
 ├── deploy/
+│   ├── Caddyfile.example              # Ready-to-copy Caddy HTTPS proxy config
+│   ├── nginx.conf.example             # Ready-to-copy Nginx proxy config
 │   ├── site.env.example               # Example environment variables (no secrets)
 │   └── website-prototype.service      # systemd unit template
 ├── docs/
@@ -376,6 +389,7 @@ Always:
 - **[`docs/AI_SETUP_PROMPT.md`](docs/AI_SETUP_PROMPT.md)** — Ready-to-paste prompt to personalize the entire site in seconds.
 - **[`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)** — Single-file config guide & checklist for every part of the site.
 - **[`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md)** — Step-by-step setup for SMTP Email, Google OAuth, Supabase Auth, Razorpay, and GitHub Actions.
+- **[`CONTRIBUTING.md`](CONTRIBUTING.md)** & **[`SECURITY.md`](SECURITY.md)** — Contribution and security guidelines.
 
 ---
 
