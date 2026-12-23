@@ -71,9 +71,10 @@ Think of this project as a complete website "kit" with two parts:
 
 Because everything is stored inside the `data/` folder on your own computer or server, **you own 100% of your data** and don't need to pay for a separate database service.
 
-### How to Make Your Own Version (No Coding Experience Needed)
+### How to Make Your Own Version (Minimal Effort)
 1. **Click "Use this template" or "Fork" on GitHub** (top right of this repository page) to make your own copy under your GitHub account.
-2. **Personalize your text:** Follow the checklist in [`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md). You can even edit simple files like `frontend/src/routes/about/+page.svelte` right on GitHub by clicking the pencil icon (✏️), or ask an AI coding assistant to replace `"Your Name"`, `"example.com"`, and `"contact@example.com"` with your own details.
+2. **Edit just ONE file (`frontend/src/lib/site.config.ts`)** to update your name, tagline, bio, skills, hobbies, email, domain, social links, homepage cards, and policy details — everything updates automatically across the site!
+   - *Even easier:* Copy the ready-made prompt in [`docs/AI_SETUP_PROMPT.md`](docs/AI_SETUP_PROMPT.md), fill in your details, and let an AI assistant customize the whole repo for you.
 3. **Decide which extra features you actually want:**
    - Want to send emails (newsletters, contact replies, password resets)? Connect an **email service (SMTP)**.
    - Want a **"Sign in with Google"** button? Connect **Google OAuth** or **Supabase Auth**.
@@ -194,15 +195,11 @@ For full step-by-step instructions on connecting each service, see **[`docs/INTE
 
 ## Customizing the Website for Yourself
 
-Before launching, search the codebase for these placeholders and replace them with your own details:
+All major visible text (name, tagline, social links, homepage cards, About page, page subtitles, and policy details) is centralized in a **single config file**:
 
-- `Your Name` → Your real name or brand name
-- `example.com` → Your domain name
-- `contact@example.com` → Your email address
-- `mail.example.com` → Your SMTP host (if using email)
-- `your-username` → Your GitHub, LinkedIn, and X/Twitter usernames
+- **[`frontend/src/lib/site.config.ts`](frontend/src/lib/site.config.ts)** — Edit this file and rebuild (`cd frontend && bun run build`).
 
-See **[`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)** for the complete file-by-file checklist (including how to edit Daily Tips, Festival Greetings, About page, Policies, and Blog Categories).
+For backend defaults (emails, RSS feed, starter blog categories, and daily tips), see **[`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)**. For a copy-paste prompt that customizes everything automatically, see **[`docs/AI_SETUP_PROMPT.md`](docs/AI_SETUP_PROMPT.md)**.
 
 ---
 
@@ -305,6 +302,7 @@ website-prototype/
 │   ├── site.env.example               # Example environment variables (no secrets)
 │   └── website-prototype.service      # systemd unit template
 ├── docs/
+│   ├── AI_SETUP_PROMPT.md             # Copy-paste prompt for automatic customization
 │   ├── CUSTOMIZATION.md               # Checklist to rebrand the site as your own
 │   └── INTEGRATIONS.md                # Setup guide for SMTP, Google, Supabase, Razorpay
 ├── .github/workflows/
@@ -332,7 +330,7 @@ website-prototype/
 │   └── src/
 │       ├── app.html                   # Page title & meta description
 │       ├── app.css                    # Global styles & design tokens
-│       ├── lib/                       # API helper, clock, toast store, shared components
+│       ├── lib/                       # site.config.ts, API helper, clock, toast store, shared components
 │       └── routes/                    # All pages (+layout, home, about, blogs, admin, etc.)
 └── tests/
     └── home.test.ts                   # Frontend helper test
@@ -375,7 +373,8 @@ Always:
 
 ## Detailed Guides
 
-- **[`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)** — Exact file-by-file checklist to personalize every part of the site.
+- **[`docs/AI_SETUP_PROMPT.md`](docs/AI_SETUP_PROMPT.md)** — Ready-to-paste prompt to personalize the entire site in seconds.
+- **[`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)** — Single-file config guide & checklist for every part of the site.
 - **[`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md)** — Step-by-step setup for SMTP Email, Google OAuth, Supabase Auth, Razorpay, and GitHub Actions.
 
 ---

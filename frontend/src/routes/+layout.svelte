@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import { toasts, toastSuccess } from '$lib/toast.svelte';
 
 	let { children, data } = $props();
@@ -69,8 +70,8 @@
 	<header class="site-header">
 		<div class="header-inner">
 			<a href="/" class="brand" onclick={closeMenu}>
-				<span class="brand-name">Your Name</span>
-				<span class="brand-tag">Software Developer</span>
+				<span class="brand-name">{siteConfig.name}</span>
+				<span class="brand-tag">{siteConfig.role}</span>
 			</a>
 
 			<div class="header-actions">
@@ -146,9 +147,9 @@
 	<footer class="site-footer">
 		<div class="container">
 			<div class="social-row">
-				<a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a>
-				<a href="https://www.linkedin.com/in/your-username/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-				<a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer">Twitter</a>
+				{#each siteConfig.socials as social}
+					<a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+				{/each}
 			</div>
 			<div class="policy-row">
 				<a href="/privacy-policy">Privacy Policy</a>
@@ -157,7 +158,7 @@
 				<a href="/shipping-cancellation-policy">Shipping & Cancellation</a>
 				<a href="/accessibility-statement">Accessibility Statement</a>
 			</div>
-			<p class="copy">© {year} Your Name. All Rights Reserved. Designed & maintained by <a href="https://example.com">Your Name</a>.</p>
+			<p class="copy">© {year} {siteConfig.name}. All Rights Reserved. Designed &amp; maintained by <a href={siteConfig.url}>{siteConfig.name}</a>.</p>
 		</div>
 	</footer>
 {/if}

@@ -158,7 +158,7 @@ pub fn init_db(path: &Path) -> rusqlite::Result<DbPool> {
         "smtpHost": "",
         "smtpPort": 465,
         "smtpSecure": true,
-        "blogCategories": ["Accessibility", "Web Development", "AI & Automation", "Audio Games", "Tutorials", "News"]
+        "blogCategories": ["Web Development", "Accessibility", "Tutorials", "Engineering", "Projects", "News"]
     });
     conn.execute(
         "INSERT OR IGNORE INTO settings (id_field, data_json) VALUES (?1, ?2)",

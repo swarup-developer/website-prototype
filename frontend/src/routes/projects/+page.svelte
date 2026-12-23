@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 
 	let projects = $state<any[]>([]);
 	let loading = $state(true);
@@ -22,6 +23,7 @@
 
 <div class="container">
 	<h1>Projects</h1>
+	<p class="muted" style="margin-top:-8px;">{siteConfig.pages.projectsSubtitle}</p>
 	{#if loading}
 		<p class="muted">Loading projects...</p>
 	{:else if projects.length === 0}

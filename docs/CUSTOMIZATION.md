@@ -1,55 +1,46 @@
 # Customization Checklist
 
-Use this checklist to turn the **Portfolio Website Prototype** into your own personal website.
+Most of the website's visible text lives in **one single file** so you don't have to hunt through every page.
 
 ---
 
-## 1. Quick Find & Replace
+## 1. The Fastest Way (Edit 1 File)
 
-Search across the project for these placeholder strings and replace them with your own details:
+Open **[`frontend/src/lib/site.config.ts`](../frontend/src/lib/site.config.ts)** and update:
+- **Identity:** `name`, `role`, `tagline`, `domain`, `url`, `email`, `jurisdiction`
+- **Social Links:** `socials` array (add/remove links freely)
+- **Home Page:** hero description, welcome message, "What I Do" cards, and call-to-action
+- **About Page:** intro, background, highlights, technical skills, and interests
+- **Page Subtitles:** blogs, projects, courses, contact, login, and signup wording
 
-| Placeholder | Replace With | Example |
-| --- | --- | --- |
-| `Your Name` | Your full name or brand | `Alex Rivera` |
-| `example.com` | Your domain (without `https://`) | `alexrivera.dev` |
-| `https://example.com` | Your full site URL | `https://alexrivera.dev` |
-| `contact@example.com` | Your public email address | `hello@alexrivera.dev` |
-| `mail.example.com` | Your SMTP mail server host | `smtp.gmail.com` |
-| `your-username` | Your GitHub / LinkedIn / X handles | `alexrivera` |
+Changing `site.config.ts` automatically updates the **Header**, **Footer**, **Home**, **About**, **Blogs**, **Projects**, **Courses**, **Contact**, **Login**, **Signup**, **Setup**, and all **5 Policy Pages**!
+
+Then rebuild the frontend:
+```bash
+cd frontend && bun run build
+```
+
+> **Want an AI assistant to do everything for you?** Copy the ready-made prompt from **[`docs/AI_SETUP_PROMPT.md`](AI_SETUP_PROMPT.md)**.
 
 ---
 
-## 2. File-by-File Customization
+## 2. Optional Extra Files to Update
 
-### Identity, Navigation & Footer
-- [`frontend/src/app.html`](../frontend/src/app.html) — Browser tab `<title>` and SEO `<meta name="description">`.
-- [`frontend/src/routes/+layout.svelte`](../frontend/src/routes/+layout.svelte) — Site header brand name, tagline, navigation links, social media links, and footer copyright line.
+### Browser Title & SEO Meta Description
+- [`frontend/src/app.html`](../frontend/src/app.html) — `<title>` and `<meta name="description">`.
 - [`frontend/src/app.css`](../frontend/src/app.css) — Brand colors, typography, card styles, buttons, and spacing.
 
-### Pages Content
-- [`frontend/src/routes/+page.svelte`](../frontend/src/routes/+page.svelte) — Hero heading, subtitle, welcome message, "What I Do" cards, and call-to-action.
-- [`frontend/src/routes/about/+page.svelte`](../frontend/src/routes/about/+page.svelte) — Your biography, education/background, highlights, technical skills, and hobbies.
-- [`frontend/src/routes/login/+page.svelte`](../frontend/src/routes/login/+page.svelte) & [`frontend/src/routes/signup/+page.svelte`](../frontend/src/routes/signup/+page.svelte) — Welcome text on sign-in and sign-up cards.
-- [`frontend/src/routes/setup/+page.svelte`](../frontend/src/routes/setup/+page.svelte) — Default placeholders shown during the one-time setup wizard.
-
-### Legal & Policy Pages
-Update these pages to match your location, business rules, and contact details:
-- [`frontend/src/routes/privacy-policy/+page.svelte`](../frontend/src/routes/privacy-policy/+page.svelte)
-- [`frontend/src/routes/terms-and-conditions/+page.svelte`](../frontend/src/routes/terms-and-conditions/+page.svelte)
-- [`frontend/src/routes/refund-policy/+page.svelte`](../frontend/src/routes/refund-policy/+page.svelte)
-- [`frontend/src/routes/shipping-cancellation-policy/+page.svelte`](../frontend/src/routes/shipping-cancellation-policy/+page.svelte)
-- [`frontend/src/routes/accessibility-statement/+page.svelte`](../frontend/src/routes/accessibility-statement/+page.svelte)
-
-### Dynamic Backend Content
+### Backend Defaults (Database, Emails, RSS & Feeds)
 - [`src/db.rs`](../src/db.rs) — Default `displayName`, `replyEmail`, and starter `blogCategories` inserted into a brand-new SQLite database.
-- [`src/handlers/daily.rs`](../src/handlers/daily.rs) — Edit the **Tip of the Day** list and upcoming **festival/holiday greetings** shown on the homepage.
+- [`src/handlers/daily.rs`](../src/handlers/daily.rs) — Customize the **Tip of the Day** list and upcoming **festival/holiday greetings**.
 - [`src/handlers/blogs.rs`](../src/handlers/blogs.rs) — RSS feed title and description (`/api/rss.xml`).
 - [`src/handlers/newsletter.rs`](../src/handlers/newsletter.rs) — Newsletter welcome, unsubscribe, and broadcast email wording.
 - [`src/handlers/auth.rs`](../src/handlers/auth.rs) — Password reset email wording.
 - [`src/handlers/contact.rs`](../src/handlers/contact.rs) & [`src/integrations.rs`](../src/integrations.rs) — Default email sender display name fallback.
+- [`src/config.rs`](../src/config.rs) — Default fallback `SITE_URL` when no environment variable is set.
 
 ### Deployment Files
-- [`deploy/site.env.example`](../deploy/site.env.example) — Copy to `data/site.env` and set your real `SITE_URL`, `SESSION_SECRET`, and optional integration keys.
+- [`deploy/site.env.example`](../deploy/site.env.example) — Copy to `data/site.env` and fill in your real `SITE_URL`, `SESSION_SECRET`, and optional integration keys.
 - [`deploy/website-prototype.service`](../deploy/website-prototype.service) — Replace `YOUR_LINUX_USER`, `/opt/website-prototype`, and `https://example.com`.
 - [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) — Configure GitHub Secrets (`DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER`) if you want auto-deployment.
 

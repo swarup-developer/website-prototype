@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { siteConfig } from '$lib/site.config';
 	const year = new Date().getFullYear();
 </script>
 
@@ -6,7 +7,7 @@
 	<h1>Privacy Policy</h1>
 	<div class="card">
 		<p><strong>Effective Date:</strong> December 23, {year}</p>
-		<p>Your Name ("we," "us," or "our") operates <strong>example.com</strong>. This Privacy Policy explains how we collect, use, store, and protect your personal information when you visit our website, create an account, submit a contact form, or register for a course.</p>
+		<p>{siteConfig.name} ("we," "us," or "our") operates <strong>{siteConfig.domain}</strong>. This Privacy Policy explains how we collect, use, store, and protect your personal information when you visit our website, create an account, submit a contact form, or register for a course.</p>
 
 		<h2>1. Information We Collect</h2>
 		<ul>
@@ -35,6 +36,6 @@
 
 		<h2>6. Updates & Contact</h2>
 		<p>We may update this policy periodically; the effective date above reflects the latest revision. Questions? Please <a href="/contact">contact us</a>.</p>
-		<p class="muted" style="font-size:13px;margin-top:20px;">© {year} Your Name. All Rights Reserved.</p>
+		<p class="muted" style="font-size:13px;margin-top:20px;">© {year} {siteConfig.name}. All Rights Reserved.</p>
 	</div>
 </div>

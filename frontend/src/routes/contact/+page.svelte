@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import { toastError, toastSuccess } from '$lib/toast.svelte';
 
 	let name = $state('');
@@ -33,9 +34,10 @@
 
 <div class="container-narrow">
 	<h1>Contact Me</h1>
+	<p class="muted" style="margin-top:-8px;">{siteConfig.pages.contactSubtitle}</p>
 	<div class="card">
 		{#if sent}
-			<p><strong>Thank you!</strong> Your message has been received. I will get back to you soon.</p>
+			<p><strong>Thank you!</strong> {siteConfig.pages.contactSuccess}</p>
 			<button class="btn btn-secondary" onclick={() => (sent = false)}>Send another message</button>
 		{:else}
 			<form onsubmit={handleSubmit}>

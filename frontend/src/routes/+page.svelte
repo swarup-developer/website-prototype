@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api, formatDate } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 
 	let greeting = $state<{
 		greeting: string;
@@ -58,10 +59,10 @@
 	{#if greeting}
 		<p class="hero-greeting" aria-live="polite">{greeting.emoji} {greeting.greeting}!</p>
 	{/if}
-	<h1>Your Name</h1>
-	<p><strong>Software Developer | Accessibility Advocate</strong></p>
+	<h1>{siteConfig.name}</h1>
+	<p><strong>{siteConfig.tagline}</strong></p>
 	<p>
-		Building useful, practical, and accessible software that helps make the digital world easier to navigate for everyone.
+		{siteConfig.home.heroDescription}
 	</p>
 	<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
 		<a href="/blogs" class="btn btn-secondary">Read My Blog →</a>
@@ -93,9 +94,9 @@
 		</section>
 
 		<section class="card" style="margin-bottom:0;">
-			<h2 style="margin-top:0;font-size:20px;">Welcome to My Website</h2>
+			<h2 style="margin-top:0;font-size:20px;">{siteConfig.home.welcomeTitle}</h2>
 			<p class="muted" style="font-size: 15px; margin: 0;">
-				I am a developer who loves writing code and building applications. My focus is on creating simple, accessible tools that solve real-world problems and work smoothly for everyone.
+				{siteConfig.home.welcomeBody}
 			</p>
 			{#if greeting?.date}
 				<p class="muted" style="font-size:13px;margin:14px 0 0;">Today: <strong>{greeting.date}</strong></p>
@@ -140,26 +141,20 @@
 		{/if}
 	</section>
 
-	<h2 style="text-align: center; margin: 40px 0 20px;">What I Do</h2>
+	<h2 style="text-align: center; margin: 40px 0 20px;">{siteConfig.home.servicesTitle}</h2>
 	<div class="grid-3">
-		<div class="card">
-			<h3>Web Development</h3>
-			<p class="muted">Creating fast, accessible, and responsive websites powered by Rust, Svelte 5, and SQLite.</p>
-		</div>
-		<div class="card">
-			<h3>System Automation</h3>
-			<p class="muted">Writing scripts and utilities to handle repetitive tasks, clean up system workflows, and make things run efficiently.</p>
-		</div>
-		<div class="card">
-			<h3>Accessibility &amp; UX</h3>
-			<p class="muted">Designing inclusive software with clean semantics, keyboard navigation, and screen-reader-friendly interfaces.</p>
-		</div>
+		{#each siteConfig.home.services as service}
+			<div class="card">
+				<h3>{service.title}</h3>
+				<p class="muted">{service.description}</p>
+			</div>
+		{/each}
 	</div>
 
 	<section class="card" style="text-align: center; margin-top: 12px;">
-		<h2>Let's Connect</h2>
+		<h2>{siteConfig.home.connectTitle}</h2>
 		<p class="muted">
-			If you have a project in mind, want to collaborate, or just want to say hello, feel free to reach out.
+			{siteConfig.home.connectDescription}
 		</p>
 		<a href="/contact" class="btn btn-primary">Get In Touch</a>
 	</section>

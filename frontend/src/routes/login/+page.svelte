@@ -3,6 +3,7 @@
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import { toastError, toastSuccess } from '$lib/toast.svelte';
 
 	let email = $state('');
@@ -91,7 +92,7 @@
 <div class="container-narrow" style="max-width: 440px; padding-top: 48px;">
 	<div class="card">
 		<h1 style="margin-top:0;text-align:center;">Sign In</h1>
-		<p class="muted" style="text-align:center;font-size:14px;">Welcome back to example.com</p>
+		<p class="muted" style="text-align:center;font-size:14px;">{siteConfig.pages.loginSubtitle} ({siteConfig.domain})</p>
 
 		{#if supabaseConfigured}
 			<a data-sveltekit-reload href="/api/auth/supabase/google" class="btn btn-secondary" style="width:100%;margin-bottom:16px;">

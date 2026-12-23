@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api, formatDate } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import NewsletterBox from '$lib/NewsletterBox.svelte';
 
 	let articles = $state<any[]>([]);
@@ -43,7 +44,7 @@
 	<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
 		<div>
 			<h1 style="margin:0;">Blogs</h1>
-			<p class="muted" style="margin:4px 0 0;">Articles on software development, accessibility, AI, and audio games.</p>
+			<p class="muted" style="margin:4px 0 0;">{siteConfig.pages.blogsSubtitle}</p>
 		</div>
 		<a href="/api/rss.xml" target="_blank" class="btn btn-secondary btn-sm" aria-label="Subscribe via RSS Feed">RSS Feed</a>
 	</div>

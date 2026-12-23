@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import { toastError, toastSuccess } from '$lib/toast.svelte';
 
 	let token = $derived($page.url.searchParams.get('token') || '');
@@ -9,12 +10,12 @@
 	let available = $state(false);
 	let unavailableReason = $state('');
 
-	let displayName = $state('Your Name');
+	let displayName = $state(siteConfig.name);
 	let email = $state('');
 	let password = $state('');
 	let confirmPassword = $state('');
-	let siteName = $state('Your Name');
-	let replyEmail = $state('contact@example.com');
+	let siteName = $state(siteConfig.name);
+	let replyEmail = $state(siteConfig.email);
 	let submitting = $state(false);
 
 	let verifiedOnce = false;

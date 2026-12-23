@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 	import { toastError, toastSuccess } from '$lib/toast.svelte';
 
 	let displayName = $state('');
@@ -55,7 +56,7 @@
 <div class="container-narrow" style="max-width: 440px; padding-top: 48px;">
 	<div class="card">
 		<h1 style="margin-top:0;text-align:center;">Create Account</h1>
-		<p class="muted" style="text-align:center;font-size:14px;">Join this community to write posts and manage your profile.</p>
+		<p class="muted" style="text-align:center;font-size:14px;">{siteConfig.pages.signupSubtitle}</p>
 
 		{#if supabaseConfigured}
 			<a data-sveltekit-reload href="/api/auth/supabase/google" class="btn btn-secondary" style="width:100%;margin-bottom:16px;">

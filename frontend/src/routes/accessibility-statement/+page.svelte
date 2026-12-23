@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { siteConfig } from '$lib/site.config';
 	const year = new Date().getFullYear();
 </script>
 
@@ -6,7 +7,7 @@
 	<h1>Accessibility Statement</h1>
 	<div class="card">
 		<p><strong>Effective Date:</strong> December 23, {year}</p>
-		<p>Digital accessibility is at the core of <strong>example.com</strong>. This website is committed to ensuring equal access for everyone, including people who rely on screen readers, keyboard navigation, and assistive technologies.</p>
+		<p>Digital accessibility is at the core of <strong>{siteConfig.domain}</strong>. This website is committed to ensuring equal access for everyone, including people who rely on screen readers, keyboard navigation, and assistive technologies.</p>
 
 		<h2>Our Commitment & Standards</h2>
 		<p>We strive to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong> across all public pages and tools.</p>
@@ -23,6 +24,6 @@
 
 		<h2>Feedback & Support</h2>
 		<p>If you encounter any accessibility barrier on this website — or need content in an alternative format — please let us know via our <a href="/contact">Contact page</a>. We take every accessibility report seriously and aim to respond promptly.</p>
-		<p class="muted" style="font-size:13px;margin-top:20px;">© {year} Your Name. All Rights Reserved.</p>
+		<p class="muted" style="font-size:13px;margin-top:20px;">© {year} {siteConfig.name}. All Rights Reserved.</p>
 	</div>
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { api } from '$lib/api';
+	import { siteConfig } from '$lib/site.config';
 
 	let courses = $state<any[]>([]);
 	let loading = $state(true);
@@ -22,6 +23,7 @@
 
 <div class="container">
 	<h1>Courses</h1>
+	<p class="muted" style="margin-top:-8px;">{siteConfig.pages.coursesSubtitle}</p>
 	{#if loading}
 		<p class="muted">Loading courses...</p>
 	{:else if courses.length === 0}
