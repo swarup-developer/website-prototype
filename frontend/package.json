@@ -1,0 +1,19 @@
+{
+  "name": "website-prototype-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "3.0.6",
+    "@sveltejs/kit": "2.15.2",
+    "@sveltejs/vite-plugin-svelte": "4.0.4",
+    "svelte": "5.19.9",
+    "typescript": "5.7.2",
+    "vite": "6.0.3"
+  }
+}

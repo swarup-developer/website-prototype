@@ -1,0 +1,19 @@
+# Rust
+/target
+
+# Frontend
+/frontend/node_modules
+/frontend/.svelte-kit
+/frontend/build
+
+# Runtime data & secrets
+/data
+*.db
+*.db-shm
+*.db-wal
+*.env
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db

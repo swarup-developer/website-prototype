@@ -1,0 +1,23 @@
+[Unit]
+Description=Website Prototype (Rust Axum + SQLite + Svelte 5)
+After=network.target
+
+[Service]
+Type=simple
+# Replace YOUR_LINUX_USER and /opt/website-prototype with your server values
+User=YOUR_LINUX_USER
+WorkingDirectory=/opt/website-prototype
+Environment=PORT=8096
+Environment=BIND_ADDR=127.0.0.1
+Environment=DB_PATH=/opt/website-prototype/data/site.db
+Environment=STATIC_DIR=/opt/website-prototype/frontend/build
+Environment=UPLOAD_DIR=/opt/website-prototype/data/uploads
+Environment=SITE_URL=https://example.com
+Environment=ALLOWED_ORIGIN=https://example.com
+EnvironmentFile=-/opt/website-prototype/data/site.env
+ExecStart=/opt/website-prototype/target/release/website-prototype
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

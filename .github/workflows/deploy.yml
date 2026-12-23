@@ -1,0 +1,73 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Build Svelte 5 frontend
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile || bun install
+          bun run build
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Compile Rust release binary
+        run: cargo build --release
+
+      - name: Deploy binary & static frontend to server
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SERVER_HOST: ${{ secrets.DEPLOY_HOST }}
+          SERVER_USER: ${{ secrets.DEPLOY_USER }}
+          APP_DIR: ${{ vars.DEPLOY_APP_DIR || '/opt/website-prototype' }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ]; then
+            echo "Deployment secrets (DEPLOY_SSH_KEY, DEPLOY_HOST, DEPLOY_USER) are not configured; build succeeded, skipping SSH deploy."
+            exit 0
+          fi
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+          # Ensure remote directories exist (never overwrite data/)
+          ssh "$SERVER_USER@$SERVER_HOST" "mkdir -p $APP_DIR/target/release $APP_DIR/frontend/build $APP_DIR/data/uploads $APP_DIR/deploy"
+
+          # Upload compiled binary to a temp path and swap atomically
+          scp target/release/website-prototype "$SERVER_USER@$SERVER_HOST:$APP_DIR/target/release/website-prototype.new"
+
+          # Upload static frontend build
+          tar -C frontend/build -czf - . | ssh "$SERVER_USER@$SERVER_HOST" "rm -rf $APP_DIR/frontend/build/* && tar -C $APP_DIR/frontend/build -xzf -"
+
+          # Upload systemd template
+          scp deploy/website-prototype.service deploy/site.env.example "$SERVER_USER@$SERVER_HOST:$APP_DIR/deploy/"
+
+          # Swap binary and restart service if installed
+          ssh "$SERVER_USER@$SERVER_HOST" "
+            chmod +x $APP_DIR/target/release/website-prototype.new &&
+            mv $APP_DIR/target/release/website-prototype.new $APP_DIR/target/release/website-prototype &&
+            if systemctl list-unit-files | grep -q '^website-prototype.service'; then
+              sudo systemctl restart website-prototype.service &&
+              sleep 2 &&
+              curl -sf http://127.0.0.1:8096/api/health
+            else
+              echo 'website-prototype.service not yet installed; binary & frontend uploaded.'
+            fi
+          "
