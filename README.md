@@ -112,7 +112,7 @@ SQLite Database (`./data/site.db`, WAL mode, bundled via rusqlite)
 
 ### Prerequisites
 - **Rust** (stable toolchain via [rustup](https://rustup.rs/))
-- **Bun** (recommended, [bun.sh](https://bun.sh/)) or Node.js 20+
+- **Bun** ([bun.sh](https://bun.sh/)) — to build the Svelte 5 static frontend (the backend server itself runs 100% on Rust, with no Node.js runtime required)
 - **OpenSSL** (optional, to generate a random `SESSION_SECRET`)
 
 ### Quick Start (Local Development)

@@ -26,7 +26,7 @@ pub struct SessionPayload {
     pub exp: i64,
 }
 
-/// PBKDF2-HMAC-SHA512 compatible with Node.js crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex')
+/// PBKDF2-HMAC-SHA512 password hash (100,000 iterations, 64-byte hex output).
 pub fn hash_password(password: &str, salt: &str) -> String {
     let mut dk = [0u8; PBKDF2_KEY_LEN];
     let mut block_index = 1u32;
